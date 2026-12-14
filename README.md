@@ -10,6 +10,11 @@ This repository is the Lean 4 formalization accompanying the paper
 
 The code in this repository is licensed under the Apache License 2.0; see [LICENSE](LICENSE).
 
+> **Conjecture 1 is proved.** The paper's Conjecture 1 (no size-$`n`$ residue
+> set is valid modulo any $`N < 2^n - 2^{\lfloor \log_2 n \rfloor}`$) was proved
+> by Robert Renneson in December 2026, with a Lean formalization. See
+> [Conjecture 1: proved by Renneson (2026)](#conjecture-1-proved-by-renneson-2026).
+
 The main theorem of the paper is kernel-checked end-to-end: `nmin_eq` builds
 with **0 errors, 0 sorries** and uses only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`, checked with `#print axioms nmin_eq`).
@@ -53,8 +58,40 @@ bound): the main theorem `nmin_eq` states
 `IsLeast {N | 2 ≤ N ∧ Valid n N} (2^n − 2^m)` with `m = Nat.log 2 n`, combining
 the paper's Theorem A (validity / upper bound) and Theorem B (lower bound).
 That this $`N`$ is minimal over *all* residue sets (not just the
-super-increasing one) remains a conjecture (Conjecture 1 in the paper,
-CP-certified for $`n \le 7`$) and is not formalized.
+super-increasing one) was Conjecture 1 of the paper. It has since been proved by
+Robert Renneson, with his own Lean development (next section). That proof is not
+part of this repository.
+
+## Conjecture 1: proved by Renneson (2026)
+
+Conjecture 1 of the paper states that $`2^n - 2^{\lfloor \log_2 n \rfloor}`$ is the
+least modulus admitting a valid size-$`n`$ residue set, over *all* sets and not
+just the super-increasing one. Robert Renneson proved it in December 2026:
+
+> Robert Renneson, *Fonollosa's minimum-modulus conjecture for unique multiset
+> sums*, [hexagon:2612.01482v1](https://hexagonmath.org/2612.01482v1), 2026.
+>
+> Lean code: <https://github.com/sidequestbob/fonollosa-minimum-modulus>
+
+The paper's Theorem 1.1 proves Conjecture 1. It also shows that at the minimum
+the valid sets are exactly the affine images of $`\{2^i : 0 \le i < n\}`$. Its
+Theorem 1.2 shows that for $`N < 2^n`$ a valid size-$`n`$ set exists if and only if
+$`N = 2^n - 2^j`$ with $`2^j \le n`$. The paper reports that its arguments, text and
+Lean code were produced by OpenAI's GPT-6.3 Astra. The result therefore rests on
+the Lean development, whose main theorem is `Fonollosa.minimum_modulus`.
+
+That development was independently replayed from source: commit `e6ccf3c`, Lean
+4.33.1 and Mathlib `0df444a`, with warnings treated as errors. Every declaration
+was rechecked with `leanchecker --fresh`, and the reported axioms are only
+`propext`, `Classical.choice` and `Quot.sound`. The proof is also ported to the
+Prove2Me mission *The min-modulus conjecture for unique multiset sums*. Its goal
+theorem,
+[`MinModulusMission.min_modulus_conjecture`](https://prove2.me/theorems/67fbce28-44f4-45cb-8e37-de63df56557c),
+is Proved there.
+
+Credit for the proof of Conjecture 1 goes to Renneson's paper and its Lean code.
+This repository formalizes the paper's fixed-set theorem and the abelian results
+described here, not that proof.
 
 ## Layout
 
@@ -180,7 +217,8 @@ extremal tuple is $`(0, e_1, \dots, e_{n-1})`$ in $`(\mathbb{Z}_2)^{n-1}`$.
 
 This settles the abelian minimum-order question (open problem 4). It is separate
 from Conjecture 1 (minimality of $`N`$ over all residue sets in $`\mathbb{Z}_N`$),
-which remains open.
+which Renneson later proved; see
+[Conjecture 1: proved by Renneson (2026)](#conjecture-1-proved-by-renneson-2026).
 
 ## Deviations from the paper proof
 
